@@ -35,10 +35,34 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   </div>
   <header style="position:relative;z-index:1;pointer-events:none;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:32px clamp(28px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:16px;">
     <a href="김진혁 홈페이지.dc.html" style="pointer-events:auto;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:18px;letter-spacing:.08em;color:#3b2a1a;">Fantasy library</a>
+    <nav aria-label="페이지 이동" style="pointer-events:auto;display:flex;gap:clamp(14px,3vw,24px);font-size:14px;">
+      <a href="Sell.dc.html" style="color:#5a4128;">판매</a>
+      <a href="Buy.dc.html" style="color:#5a4128;">구입</a>
+      <a href="Translate.dc.html" aria-current="page" style="color:#2a1c10;font-weight:500;border-bottom:1px solid #8a5a2a;padding-bottom:2px;">번역</a>
+    </nav>
   </header>
-  <main style="position:relative;z-index:1;pointer-events:none;flex:1;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:calc(clamp(80px,16vh,160px) + 40px) clamp(20px,5vw,48px) clamp(80px,16vh,160px);text-align:center;">
+  <main style="position:relative;z-index:3;pointer-events:none;flex:1;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:calc(clamp(80px,16vh,160px) + 40px) clamp(20px,5vw,48px) clamp(80px,16vh,160px);text-align:center;">
     <h1 style="margin:0;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(48px,10vw,104px);color:#2a1c10;text-shadow:0 0 18px rgba(231,181,106,.55), 0 0 40px rgba(246,238,219,.9);">번역</h1>
     <p style="display:inline-block;margin:28px 0 0;padding:4px 14px;font-size:clamp(15px,2.2vw,18px);line-height:1.7;color:#5a4128;background:rgba(246,238,219,.75);border-radius:2px;">판타지 소설을 번역합니다.</p>
+    <div style="pointer-events:auto;margin:56px auto 0;max-width:760px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(16px,2.6vw,26px);">
+      <sc-for list="{{ works }}" as="w" hint-placeholder-count="6">
+        <a href="{{ w.link }}" style="text-decoration:none;color:inherit;display:flex;gap:14px;align-items:stretch;padding:14px;text-align:left;background:rgba(250,244,228,.88);border:1px solid rgba(120,85,45,.4);border-radius:3px;box-shadow:0 6px 14px rgba(80,55,30,.22);cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease;" style-hover="transform:translateY(-6px);box-shadow:0 14px 24px rgba(80,55,30,.32), 0 0 22px rgba(231,181,106,.55);">
+          <div style="flex:none;width:64px;aspect-ratio:2/3;border-radius:2px 5px 5px 2px;background:{{ w.bg }};box-shadow:inset 5px 0 0 rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;">
+            <div style="width:7px;height:7px;transform:rotate(45deg);background:#f3d3a0;"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;">
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <div style="font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:18px;color:#2a1c10;line-height:1.3;">{{ w.title }}</div>
+              <div style="font-size:12px;color:#8a6a45;line-height:1.4;">{{ w.orig }}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#5a4128;">
+              <span>{{ w.lang }}</span>
+              <span style="padding:2px 8px;border-radius:10px;background:{{ w.chipBg }};color:#3b2a1a;">{{ w.status }}</span>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
   </main>
 </div>
 </x-dc>
@@ -150,9 +174,9 @@ class Component extends DCLogic {
       h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 } },
         h('div', { style: { width: 14, height: 14, transform: 'rotate(45deg)', background: '#e7b56a', boxShadow: '0 0 16px 4px rgba(231,181,106,.5)' } }),
         h('div', { style: { fontFamily: "'Nanum Myeongjo', serif", fontSize: 'clamp(11px,1.2vw,14px)', letterSpacing: '.35em', color: 'rgba(231,181,106,.75)' } }, 'THE CHRONICLES OF'),
-        h('div', { style: { fontFamily: "'Nanum Myeongjo', serif", fontWeight: 800, fontSize: 'clamp(26px,4.4vw,52px)', lineHeight: 1.25, textAlign: 'center', color: '#e7b56a', textShadow: '0 0 18px rgba(231,181,106,.4)', padding: '0 40px' } }, '별을 삼킨 용'),
+        h('div', { style: { fontFamily: "'Nanum Myeongjo', serif", fontWeight: 800, fontSize: 'clamp(26px,4.4vw,52px)', lineHeight: 1.25, textAlign: 'center', color: '#e7b56a', textShadow: '0 0 18px rgba(231,181,106,.4)', padding: '0 40px' } }, '별을 삼킨 도서관'),
         h('div', { style: { width: 90, height: 1, background: 'linear-gradient(90deg, rgba(231,181,106,0), #e7b56a, rgba(231,181,106,0))' } }),
-        h('div', { style: { fontFamily: "'Nanum Myeongjo', serif", fontSize: 'clamp(12px,1.3vw,15px)', letterSpacing: '.25em', color: 'rgba(231,181,106,.75)' } }, 'STARBOUND DRAGON · VOL. III')));
+        h('div', { style: { fontFamily: "'Nanum Myeongjo', serif", fontSize: 'clamp(12px,1.3vw,15px)', letterSpacing: '.25em', color: 'rgba(231,181,106,.75)' } }, 'THE LIBRARY OF STARS · VOL. I')));
     return h('div', { style: { position: 'fixed', inset: 0, zIndex: 50, background: '#3a2418', animation: 'introFade .45s 1.3s ease forwards' } },
       h('div', { style: { position: 'absolute', inset: 'clamp(8px,1.6vw,18px)', perspective: '2200px' } },
       h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '50%', borderRadius: '6px 0 0 6px', background: paperL, boxShadow: rings, opacity: 0, animation: 'leftFade .35s .6s ease reverse forwards' } }),
@@ -165,7 +189,16 @@ class Component extends DCLogic {
     if (!this._bg) this._bg = this.buildBg();
     if (!this._intro) this._intro = this.buildIntro();
     const intro = this.state && this.state.introDone ? null : this._intro;
-    return { bg: this._bg, intro, trackRef: this.trackRef, thumbRef: this.thumbRef, onTrackDown: this.onTrackDown };
+    const done = 'rgba(231,181,106,.55)', going = 'rgba(160,190,230,.6)';
+    const works = [
+      { title: '별을 삼킨 도서관', orig: 'The Library That Swallowed the Stars', lang: 'EN → KO', status: '번역 완료', chipBg: done, bg: 'linear-gradient(160deg,#6a3e26,#2e1a10)' },
+      { title: '달그림자 연금술사', orig: '月影の錬金術師', lang: 'JP → KO', status: '번역 중', chipBg: going, bg: 'linear-gradient(160deg,#a8323e,#5a1018)' },
+      { title: '용의 마지막 문장', orig: 'La dernière phrase du dragon', lang: 'FR → KO', status: '번역 완료', chipBg: done, bg: 'linear-gradient(160deg,#3a5a8a,#1a2a4a)' },
+      { title: '유리 숲의 속삭임', orig: 'Das Flüstern des Glaswaldes', lang: 'DE → KO', status: '번역 중', chipBg: going, bg: 'linear-gradient(160deg,#7a5aa8,#3a2458)' },
+      { title: '폐허의 기사단 연대기 1권', orig: 'ᚠᚢᚦᚨᚱᚲ Saga', lang: 'RUNE → KO', status: '번역 완료', chipBg: done, bg: 'linear-gradient(160deg,#3a7a5a,#1a3a2a)' },
+      { title: '소금바다의 지도 제작자', orig: 'La cartógrafa del mar de sal', lang: 'ES → KO', status: '번역 완료', chipBg: done, bg: 'linear-gradient(160deg,#b8863a,#6a4a1a)' }
+    ];
+    return { works: works.map(w => ({ ...w, link: 'Sell.dc.html#book=' + encodeURIComponent(w.title) })), bg: this._bg, intro, trackRef: this.trackRef, thumbRef: this.thumbRef, onTrackDown: this.onTrackDown };
   }
 }
 </script>

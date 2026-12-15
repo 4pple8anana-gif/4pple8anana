@@ -32,14 +32,23 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
       <div style="width:100%;height:100%;transform:rotate(45deg);background:#e7b56a;box-shadow:0 0 10px 3px rgba(231,181,106,.55);" style-hover="background:#ffffff;box-shadow:0 0 14px 4px rgba(255,255,255,.6);"></div>
     </div>
   </div>
-  <header style="position:relative;z-index:1;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;justify-content:space-between;align-items:center;gap:16px;">
+  <header style="position:relative;z-index:1;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:24px clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;">
     <a href="김진혁 홈페이지.dc.html" style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:18px;letter-spacing:.08em;color:#e6e1d6;">Fantasy library</a>
+    <nav aria-label="페이지 이동" style="display:flex;gap:clamp(14px,3vw,24px);font-size:14px;">
+      <a href="Sell.dc.html" aria-current="page" style="color:#e7b56a;border-bottom:1px solid #e7b56a;padding-bottom:2px;">판매</a>
+      <a href="Buy.dc.html" style="color:#9aa4b8;">구입</a>
+      <a href="Translate.dc.html" style="color:#9aa4b8;">번역</a>
+    </nav>
+    <nav aria-label="내 책방" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+      <button type="button" onClick="{{ showFavs }}" style="background:rgba(22,29,43,.6);border:1px solid #3a4666;color:#f4b6c2;padding:11px 12px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer;" style-hover="border-color:#f4b6c2;">{{ navFav }}</button>
+      <button type="button" onClick="{{ showLib }}" style="background:rgba(22,29,43,.6);border:1px solid #3a4666;color:#a6e3dc;padding:11px 12px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:13px;cursor:pointer;" style-hover="border-color:#a6e3dc;">{{ navLib }}</button>
+    </nav>
   </header>
   <main style="position:relative;z-index:1;flex:1;max-width:1080px;width:100%;box-sizing:border-box;margin:0 auto;padding:calc(clamp(80px,16vh,160px) + 40px) clamp(20px,5vw,48px) max(clamp(80px,16vh,160px),180px);text-align:center;">
     <h1 style="margin:0;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:clamp(48px,10vw,104px);color:#fbf6ec;text-shadow:0 0 10px rgba(255,255,255,.45), 0 0 30px rgba(255,255,255,.22), 0 2px 16px rgba(13,17,25,.9);">판매</h1>
     <p style="margin:28px 0 0;font-size:clamp(15px,2.2vw,18px);line-height:1.7;color:#9aa4b8;">판타지 소설을 판매합니다.</p>
     <form onSubmit="{{ onSearch }}" style="margin:56px auto 0;max-width:520px;display:flex;align-items:center;gap:12px;border-bottom:1.5px dashed #5a6580;padding:6px 2px 0;">
-      <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="찾는 책 이름이나 작가를 입력하세요" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#ffffff;text-shadow:{{ inputGlow }};font-family:'Noto Sans KR',sans-serif;font-size:clamp(15px,2.2vw,17px);padding:8px 0 2px;">
+      <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="찾는 책 이름이나 작가를 입력하세요" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#ffffff;text-shadow:{{ inputGlow }};font-family:'Noto Sans KR',sans-serif;font-size:16px;padding:8px 0 2px;">
       <button type="submit" aria-label="검색" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;padding:0;transition:filter .3s ease;" style-hover="filter:drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 12px rgba(255,255,255,.6));">
         <span style="position:relative;display:block;width:22px;height:22px;">
           <span style="position:absolute;left:0;top:0;width:15px;height:15px;border:2px solid #ffffff;border-radius:50%;box-sizing:border-box;"></span>
@@ -50,13 +59,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
     <sc-if value="{{ searched }}" hint-placeholder-val="{{ false }}">
       <div style="margin:40px auto 0;max-width:720px;display:flex;flex-direction:column;gap:12px;text-align:left;">
         <sc-for list="{{ results }}" as="item" hint-placeholder-count="0">
-          <div style="padding:20px 24px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.35);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">
-            <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
-              <div style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:20px;color:#f1ebdf;">{{ item.title }}</div>
-              <div style="font-size:14px;color:#9aa4b8;">{{ item.author }}</div>
-            </div>
-            <div style="font-size:16px;color:#e7b56a;">{{ item.price }}</div>
-          </div>
+          <button type="button" onClick="{{ item.open }}" style="width:100%;box-sizing:border-box;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:20px 24px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.35);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;transition:border-color .25s ease,background .25s ease;" style-hover="border-color:#e7b56a;background:rgba(40,48,70,.55);">
+            <span style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+              <span style="font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:20px;color:#f1ebdf;">{{ item.title }}</span>
+              <span style="font-size:14px;color:#9aa4b8;">{{ item.author }}</span>
+            </span>
+            <span style="display:flex;align-items:baseline;gap:12px;"><span style="font-size:13px;color:#a6e3dc;">{{ item.owned }}</span><span style="font-size:16px;color:#f4b6c2;">{{ item.heart }}</span><span style="font-size:16px;color:#e7b56a;">{{ item.price }}</span></span>
+          </button>
         </sc-for>
         <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
           <p style="margin:0;text-align:center;font-size:15px;color:#8e9ab2;">{{ emptyText }}</p>
@@ -64,6 +73,113 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
       </div>
     </sc-if>
   </main>
+  <sc-if value="{{ overlayOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeView }}" style="position:fixed;inset:0;z-index:50;background:rgba(5,8,14,.74);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
+      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="{{ dialogLabel }}" style="position:relative;width:100%;max-width:540px;max-height:100%;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:#151c2b;border:1px solid #3a4666;border-radius:6px;padding:44px 24px 24px;box-shadow:0 0 44px rgba(231,181,106,.16);text-align:left;color:#e6e1d6;font-family:'Noto Sans KR',sans-serif;">
+        <button type="button" aria-label="닫기" onClick="{{ closeView }}" style="position:absolute;right:4px;top:4px;width:44px;height:44px;background:transparent;border:none;color:#9aa4b8;font-size:24px;line-height:1;cursor:pointer;" style-hover="color:#ffffff;">×</button>
+
+        <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:22px;flex-wrap:wrap;">
+            <div style="flex:none;width:128px;height:184px;box-sizing:border-box;border-radius:3px 6px 6px 3px;padding:16px 12px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:inset 6px 0 0 rgba(0,0,0,.22), 0 0 24px 4px rgba(231,181,106,.2);background:{{ coverBg }};">
+              <span style="font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:17px;line-height:1.4;color:#fffaf0;text-shadow:0 1px 8px rgba(0,0,0,.55);word-break:keep-all;">{{ cur.title }}</span>
+            </div>
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px;">
+              <h2 style="margin:0;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:24px;line-height:1.35;color:#fbf6ec;">{{ cur.title }}</h2>
+              <div style="font-size:14px;color:#9aa4b8;">{{ cur.author }}</div>
+              <div style="font-size:22px;color:#e7b56a;margin-top:6px;">{{ cur.price }}</div>
+              <div style="font-size:13px;color:#8e9ab2;">{{ metaLine }}</div>
+            </div>
+          </div>
+          <p style="margin:22px 0 0;font-size:15px;line-height:1.8;color:#cfd3dc;">{{ cur.description }}</p>
+          <h3 style="margin:20px 0 8px;font-size:13px;font-weight:400;color:#e7b56a;">줄거리</h3>
+          <p style="margin:0;font-size:14px;line-height:1.85;color:#b9bfcc;">{{ cur.plot }}</p>
+          <p style="margin:10px 0 0;font-size:13px;color:#a6e3dc;">{{ flash }}</p>
+          <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" aria-pressed="{{ isFav }}" onClick="{{ onFav }}" style="background:transparent;border:1px solid #d97a92;color:#f4b6c2;padding:11px 16px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;" style-hover="background:rgba(217,122,146,.15);">{{ favBtnLabel }}</button>
+            <button type="button" disabled="{{ cartDisabled }}" onClick="{{ onAddCart }}" style="background:transparent;border:1px solid #e7b56a;color:#e7b56a;padding:11px 16px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;opacity:{{ cartBtnOpacity }};" style-hover="background:rgba(231,181,106,.15);">{{ cartBtnLabel }}</button>
+            <button type="button" disabled="{{ owned }}" onClick="{{ onBuyNow }}" style="background:#e7b56a;border:1px solid #e7b56a;color:#0d1119;padding:11px 18px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;cursor:pointer;opacity:{{ buyBtnOpacity }};" style-hover="background:#f3d3a0;">{{ buyBtnLabel }}</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin:0 0 18px;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:22px;color:#fbf6ec;">내 서재</h2>
+          <h3 style="margin:-6px 0 14px;font-size:13px;font-weight:400;color:#e7b56a;">{{ cartHeading }}</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ cartRows }}" as="row" hint-placeholder-count="0">
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.5);">
+                <button type="button" onClick="{{ row.open }}" style="flex:1;min-width:0;text-align:left;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;">
+                  <span style="display:block;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:16px;color:#f1ebdf;">{{ row.title }}</span>
+                  <span style="display:block;font-size:13px;color:#9aa4b8;">{{ row.author }}</span>
+                </button>
+                <span style="font-size:15px;color:#e7b56a;">{{ row.price }}</span>
+                <button type="button" aria-label="장바구니에서 빼기" onClick="{{ row.remove }}" style="background:transparent;border:1px solid #3a4666;color:#9aa4b8;width:32px;height:32px;border-radius:3px;cursor:pointer;font-size:16px;" style-hover="color:#ffffff;border-color:#9aa4b8;">×</button>
+              </div>
+            </sc-for>
+            <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;text-align:center;font-size:15px;color:#8e9ab2;padding:18px 0;">결제를 기다리는 책이 없습니다. 책 상세에서 '장바구니 담기'를 눌러 보세요.</p>
+            </sc-if>
+          </div>
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #3a4666;padding-top:16px;">
+            <span style="font-size:14px;color:#9aa4b8;">합계</span>
+            <span style="font-size:22px;color:#e7b56a;">{{ cartTotal }}</span>
+          </div>
+          <button type="button" disabled="{{ cartEmpty }}" onClick="{{ onCheckout }}" style="margin-top:14px;width:100%;background:#e7b56a;border:1px solid #e7b56a;color:#0d1119;padding:13px 16px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:500;cursor:pointer;opacity:{{ checkoutOpacity }};" style-hover="background:#f3d3a0;">{{ checkoutLabel }}</button>
+        </sc-if>
+
+        <sc-if value="{{ isFavs }}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin:0 0 18px;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:22px;color:#fbf6ec;">즐겨찾기</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ favRows }}" as="row" hint-placeholder-count="0">
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.5);">
+                <button type="button" onClick="{{ row.open }}" style="flex:1;min-width:0;text-align:left;background:transparent;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;">
+                  <span style="display:block;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:16px;color:#f1ebdf;">{{ row.title }}</span>
+                  <span style="display:block;font-size:13px;color:#9aa4b8;">{{ row.author }} · {{ row.price }}</span>
+                </button>
+                <button type="button" aria-label="즐겨찾기 해제" onClick="{{ row.unfav }}" style="background:transparent;border:1px solid #d97a92;color:#f4b6c2;width:36px;height:32px;border-radius:3px;cursor:pointer;font-size:15px;" style-hover="background:rgba(217,122,146,.15);">♥</button>
+              </div>
+            </sc-for>
+            <sc-if value="{{ favEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;text-align:center;font-size:15px;color:#8e9ab2;padding:18px 0;">책 상세 화면에서 ♡를 누르면 여기에 모입니다.</p>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isLib }}" hint-placeholder-val="{{ false }}">
+          <h3 style="margin:28px 0 14px;padding-top:20px;border-top:1px dashed #3a4666;font-size:13px;font-weight:400;color:#a6e3dc;">{{ libHeading }}</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ libRows }}" as="row" hint-placeholder-count="0">
+              <button type="button" onClick="{{ row.open }}" style="text-align:left;font:inherit;color:inherit;cursor:pointer;padding:12px 14px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.5);" style-hover="border-color:#a6e3dc;">
+                <span style="display:block;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:16px;color:#f1ebdf;">{{ row.title }}</span>
+                <span style="display:block;font-size:13px;color:#9aa4b8;">{{ row.author }}</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ libEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;text-align:center;font-size:15px;color:#8e9ab2;padding:18px 0;">아직 서재에 꽂힌 책이 없습니다.</p>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+          <h2 style="margin:0;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:22px;color:#fbf6ec;">주문이 접수되었습니다</h2>
+          <p style="margin:8px 0 18px;font-size:13px;color:#8e9ab2;">{{ orderNo }}</p>
+          <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid #2e3850;border-radius:4px;background:rgba(22,29,43,.5);">
+            <sc-for list="{{ orderRows }}" as="row" hint-placeholder-count="0">
+              <span style="font-family:'Nanum Myeongjo',serif;font-size:15px;color:#f1ebdf;">{{ row.title }}</span>
+            </sc-for>
+          </div>
+          <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:14px;color:#9aa4b8;">결제 금액</span>
+            <span style="font-size:20px;color:#e7b56a;">{{ orderTotal }}</span>
+          </div>
+          <p style="margin:14px 0 0;font-size:14px;line-height:1.7;color:#cfd3dc;">책들이 내 서재에 꽂혔습니다.</p>
+          <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" onClick="{{ showLib }}" style="background:#e7b56a;border:1px solid #e7b56a;color:#0d1119;padding:11px 18px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;cursor:pointer;" style-hover="background:#f3d3a0;">내 서재 보기</button>
+            <button type="button" onClick="{{ closeView }}" style="background:transparent;border:1px solid #3a4666;color:#cfd3dc;padding:11px 16px;border-radius:3px;font-family:'Noto Sans KR',sans-serif;font-size:14px;cursor:pointer;" style-hover="border-color:#9aa4b8;">계속 둘러보기</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
@@ -90,11 +206,14 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
   };
-  componentWillUnmount() { window.removeEventListener('scroll', this.syncThumb); window.removeEventListener('resize', this.syncThumb); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.syncThumb); window.removeEventListener('resize', this.syncThumb); window.removeEventListener('keydown', this.onKey); try { document.body.style.overflow = ''; } catch (e) {} }
+  componentDidUpdate() { try { document.body.style.overflow = this.state.view ? 'hidden' : ''; } catch (e) {} }
   componentDidMount() {
     window.addEventListener('scroll', this.syncThumb, { passive: true });
     window.addEventListener('resize', this.syncThumb);
     this.syncThumb();
+    this.loadSaved();
+    window.addEventListener('keydown', this.onKey);
     document.querySelectorAll('main > *').forEach((el, i) => {
       Object.assign(el.style, { opacity: 0, transform: 'translateY(28px)', filter: 'blur(6px)' });
       el.getBoundingClientRect();
@@ -104,9 +223,36 @@ class Component extends DCLogic {
       });
     });
   }
-  state = { items: [], query: '', results: [], searched: false };
+  state = { items: [], query: '', results: [], searched: false, view: null, sel: null, cart: [], favs: [], lib: [], order: null, flash: '' };
+  price = p => parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0;
+  won = n => n.toLocaleString('ko-KR') + '원';
+  byTitle = t => this.state.items.find(i => i.title === t);
+  save = () => { try { const { cart, favs, lib } = this.state; localStorage.setItem('fl-shop', JSON.stringify({ cart, favs, lib })); } catch (e) {} };
+  loadSaved = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem('fl-shop') || '{}');
+      const a = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+      this.setState({ cart: a(d.cart), favs: a(d.favs), lib: a(d.lib) });
+    } catch (e) {}
+  };
+  onKey = e => { if (e.key === 'Escape' && this.state.view) this.closeView(); };
+  openItem = t => this.setState({ view: 'detail', sel: t, flash: '' });
+  closeView = () => this.setState({ view: null, sel: null, flash: '' });
+  setView = v => this.setState({ view: v, sel: null, flash: '' });
+  stop = e => e.stopPropagation();
+  toggleFav = t => this.setState(s => ({ favs: s.favs.includes(t) ? s.favs.filter(x => x !== t) : [...s.favs, t] }), this.save);
+  addCart = t => this.setState(s => (s.cart.includes(t) || s.lib.includes(t)) ? null : { cart: [...s.cart, t], flash: '장바구니에 담았습니다. 내 서재에서 한 번에 결제할 수 있습니다.' }, this.save);
+  removeCart = t => this.setState(s => ({ cart: s.cart.filter(x => x !== t) }), this.save);
+  checkout = titles => {
+    if (!titles.length) return;
+    const total = titles.reduce((a, t) => a + this.price((this.byTitle(t) || {}).price), 0);
+    const no = '주문번호 FL-' + String(Date.now()).slice(-8);
+    this.setState(s => ({ lib: [...s.lib, ...titles.filter(t => !s.lib.includes(t))], cart: s.cart.filter(t => !titles.includes(t)), order: { no, titles, total }, view: 'done', sel: null, flash: '' }), this.save);
+  };
   loadItems() {
-    fetch('sell-items.json').then(r => r.json()).then(items => this.setState({ items: Array.isArray(items) ? items : [] })).catch(() => {});
+    fetch('sell-items.json').then(r => r.json()).then(items => { const list = Array.isArray(items) ? items : []; const want = (() => { try { return decodeURIComponent((window.location.hash || '').replace(/^#book=/, '')); } catch (e) { return ''; } })();
+      const found = !!want && list.some(i => i.title === want);
+      this.setState(found ? { items: list, results: list, searched: true, view: 'detail', sel: want, flash: '' } : { items: list, results: list, searched: true }); }).catch(() => {});
   }
   buildBg() {
     const h = React.createElement;
@@ -190,10 +336,47 @@ class Component extends DCLogic {
   }
   renderVals() {
     if (!this._bg) this._bg = this.buildBg();
-    const { items, query, results, searched } = this.state;
+    const { items, query, results, searched, view, sel, cart, favs, lib, order, flash } = this.state;
     if (!this._loaded) { this._loaded = true; this.loadItems(); }
+    const open = it => () => this.openItem(it.title);
+    const pick = list => list.map(t => this.byTitle(t)).filter(Boolean);
+    const resultsView = results.map(it => ({ ...it, open: open(it), heart: favs.includes(it.title) ? '♥' : '', owned: lib.includes(it.title) ? '보유 중' : '' }));
+    const cartItems = pick(cart);
+    const cartRows = cartItems.map(it => ({ ...it, open: open(it), remove: () => this.removeCart(it.title) }));
+    const favRows = pick(favs).map(it => ({ ...it, open: open(it), unfav: () => this.toggleFav(it.title) }));
+    const libRows = pick(lib).map(it => ({ ...it, open: open(it) }));
+    const cur = sel ? this.byTitle(sel) : null;
+    const idx = cur ? items.indexOf(cur) : 0;
+    const covers = [['#6d4a8f', '#2a1f4a'], ['#8f4a4a', '#3a1f24'], ['#3f7a8f', '#1c3446'], ['#7a8f3f', '#2c3a1c'], ['#8f6d3f', '#3a2a14'], ['#4a5f8f', '#1c2446'], ['#8f4a7a', '#3a1c34']];
+    const cv = covers[idx % covers.length];
+    const owned = !!cur && lib.includes(cur.title);
+    const inCart = !!cur && cart.includes(cur.title);
+    const isFav = !!cur && favs.includes(cur.title);
+    const cartDisabled = owned || inCart;
+    const cartEmpty = cartItems.length === 0;
+    const overlayOpen = !!view && (view !== 'detail' || !!cur) && (view !== 'done' || !!order);
+    const dialogLabel = { detail: cur ? cur.title : '', cart: '장바구니', favs: '즐겨찾기', lib: '내 서재', done: '주문 완료' }[view] || '';
     return {
-      bg: this._bg, trackRef: this.trackRef, thumbRef: this.thumbRef, onTrackDown: this.onTrackDown, query, results, searched,
+      resultsView, cur: cur || {}, overlayOpen, dialogLabel, flash, isFav, owned, cartDisabled, cartEmpty, cartRows, favRows, libRows,
+      isDetail: view === 'detail' && !!cur, isCart: view === 'lib', isFavs: view === 'favs', isLib: view === 'lib', isDone: view === 'done' && !!order,
+      libEmpty: libRows.length === 0, favEmpty: favRows.length === 0,
+      coverBg: `linear-gradient(160deg, ${cv[0]}, ${cv[1]})`,
+      metaLine: cur ? `${240 + (idx * 37) % 260}쪽 · 초판 한정 · 재고 ${3 + (idx * 5) % 9}권` : '',
+      favBtnLabel: isFav ? '♥ 즐겨찾기 해제' : '♡ 즐겨찾기',
+      cartBtnLabel: owned ? '이미 서재에 있습니다' : inCart ? '장바구니에 담김' : '장바구니 담기',
+      cartBtnOpacity: cartDisabled ? '.5' : '1', buyBtnOpacity: owned ? '.5' : '1', buyBtnLabel: owned ? '보유 중' : '바로 구매',
+      cartTotal: this.won(cartItems.reduce((a, it) => a + this.price(it.price), 0)),
+      checkoutLabel: '한 번에 결제하기', checkoutOpacity: cartEmpty ? '.45' : '1',
+      orderNo: order ? order.no : '', orderTotal: order ? this.won(order.total) : '', orderRows: order ? order.titles.map(t => ({ title: t })) : [],
+      navFav: '♥ 즐겨찾기 ' + favs.length, cartHeading: '장바구니 · 결제 대기 ' + cart.length + '권', libHeading: '가지고 있는 책 ' + lib.length + '권',
+      navLib: '내 서재 ' + lib.length + (cart.length ? ' · 담음 ' + cart.length : ''),
+      showFavs: () => this.setView('favs'), showCart: () => this.setView('lib'), showLib: () => this.setView('lib'),
+      closeView: this.closeView, stop: this.stop,
+      onFav: () => cur && this.toggleFav(cur.title),
+      onAddCart: () => cur && this.addCart(cur.title),
+      onBuyNow: () => cur && !owned && this.checkout([cur.title]),
+      onCheckout: () => this.checkout(cart),
+      bg: this._bg, trackRef: this.trackRef, thumbRef: this.thumbRef, onTrackDown: this.onTrackDown, query, results: resultsView, searched,
       inputGlow: query ? '0 0 8px rgba(255,255,255,.7), 0 0 18px rgba(255,255,255,.35)' : 'none',
       noResults: searched && results.length === 0,
       emptyText: items.length === 0 ? '아직 등록된 물건이 없습니다.' : '검색 결과가 없습니다.',
@@ -201,7 +384,7 @@ class Component extends DCLogic {
       onSearch: e => {
         e.preventDefault();
         const q = query.trim().toLowerCase();
-        const res = q ? items.filter(it => ['title', 'author', 'description'].some(k => String(it[k] || '').toLowerCase().includes(q))) : items;
+        const res = q ? items.filter(it => ['title', 'author', 'description', 'plot'].some(k => String(it[k] || '').toLowerCase().includes(q))) : items;
         this.setState({ results: res, searched: true });
       }
     };
