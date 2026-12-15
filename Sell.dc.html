@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./i18n.js"></script>
 </head>
 <body>
 <x-dc>
@@ -385,7 +386,8 @@ class Component extends DCLogic {
       onSearch: e => {
         e.preventDefault();
         const q = query.trim().toLowerCase();
-        const res = q ? items.filter(it => ['title', 'author', 'description', 'plot'].some(k => String(it[k] || '').toLowerCase().includes(q))) : items;
+        const en = v => (window.FL && window.FL.tr ? window.FL.tr(v) : v);
+        const res = q ? items.filter(it => ['title', 'author', 'description', 'plot'].some(k => [String(it[k] || ''), String(en(String(it[k] || '')))].some(v => v.toLowerCase().includes(q)))) : items;
         this.setState({ results: res, searched: true });
       }
     };

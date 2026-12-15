@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./i18n.js"></script>
 </head>
 <body>
 <x-dc>
@@ -278,10 +279,10 @@ class Component extends DCLogic {
       h('span', { style: { width: 24, height: 5, borderRadius: 3, background: '#8a7a5a' } }));
     const stack = h('div', { key: 'stk', style: { position: 'absolute', left: '10%', bottom: 66, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 } },
       ...[[70, '#5e3aa8', 4], [80, '#2e8a45', -3], [64, '#b8293e', 2], [76, '#2348a8', 0]].map(([w, c, x], i) => h('span', { key: i, style: { width: w, height: 13, borderRadius: 2, background: c, transform: `translateX(${x}px)`, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.12), inset 6px 0 0 rgba(255,255,255,.08)' } })));
-    // fantasy phone — handset lifts & rings on hover, click calls
+    // fantasy phone — handset lifts & rings on hover (decorative)
     const brass = 'linear-gradient(180deg,#f0d38a,#c9a04f 55%,#8a6a2a)';
-    const phone = h('a', { key: 'ph', href: 'tel:01029824624', 'aria-label': '전화하기',
-      style: { position: 'absolute', right: '3%', bottom: 66, width: 92, height: 82, pointerEvents: 'auto', zIndex: 2, cursor: 'pointer', display: 'block' },
+    const phone = h('div', { key: 'ph', 'aria-hidden': 'true',
+      style: { position: 'absolute', right: '3%', bottom: 66, width: 92, height: 82, pointerEvents: 'auto', zIndex: 2, cursor: 'default', display: 'block' },
       onMouseEnter: e => { const el = e.currentTarget; el.querySelector('[data-hs]').style.animation = 'ring .45s ease-in-out infinite'; const d = el.querySelector('[data-dial]'); d.style.boxShadow = '0 0 18px 6px rgba(160,110,230,.7), inset 0 0 10px rgba(255,255,255,.4)'; d.style.animationDuration = '2s'; },
       onMouseLeave: e => { const el = e.currentTarget; el.querySelector('[data-hs]').style.animation = 'none'; const d = el.querySelector('[data-dial]'); d.style.boxShadow = '0 0 8px 2px rgba(160,110,230,.4), inset 0 0 8px rgba(255,255,255,.25)'; d.style.animationDuration = '14s'; } },
       // base
@@ -328,19 +329,20 @@ class Component extends DCLogic {
         { title: '유리 마법사의 탑', author: '세레나 밀포드', price: '16,500원', bg: 'linear-gradient(160deg,#9a6ae0,#4a2a8a)', ink: '#ffffff' },
         { title: '북쪽 바다의 연대기', author: '이솔데 하르보', price: '19,000원', bg: 'linear-gradient(160deg,#4fb3a8,#1f5c66)', ink: '#ffffff' },
         { title: '꺼진 별들의 서가', author: '엘리안 바스켈', price: '14,000원', bg: 'linear-gradient(160deg,#c23a4e,#6a1420)', ink: '#f6dcc0' },
-        { title: '달빛 도서관', author: '미라벨 윙터스', price: '17,000원', bg: 'linear-gradient(160deg,#f0d38a,#b98a3a)', ink: '#3b2a1a' }
+        { title: '달빛 도서관', author: '미라벨 윈터스', price: '17,000원', bg: 'linear-gradient(160deg,#f0d38a,#b98a3a)', ink: '#3b2a1a' }
     ];
     const num = p => parseInt(String(p).replace(/[^0-9]/g, ''), 10) || 0;
     const won = n => n.toLocaleString('ko-KR') + '원';
     const ratio = { '새 책급': 1, '보통': 0.7, '헌 책': 0.4 };
     const norm = s => String(s || '').replace(/\s+/g, '').toLowerCase();
-    const hit = form.book.trim() ? wanted.find(b => norm(b.title) === norm(form.book)) : null;
+    const bookKo = (window.FL && window.FL.ko) ? window.FL.ko(form.book) : form.book;
+    const hit = form.book.trim() ? wanted.find(b => norm(b.title) === norm(bookKo)) : null;
     const offerText = hit
       ? `찾고 있던 책입니다! 예상 매입가 ${won(Math.round(num(hit.price) * (ratio[form.cond] ?? 0.7) / 100) * 100)} (${form.cond} 기준, 실물을 보고 확정합니다)`
       : '지금 찾는 목록에 없는 책입니다. 편지를 보내 주시면 직접 살펴보고 가격을 알려 드리겠습니다.';
     return {
       books: wanted.map(b => ({ ...b, tag: ({ '폐허의 기사단 연대기 2권': '급구', '꺼진 별들의 서가': '초판 우대' })[b.title] || '', offer: '매입가 ' + b.price, label: b.title + ' 팔기', pick: () => {
-        this.setState({ form: { ...form, book: b.title }, status: '' });
+        this.setState({ form: { ...form, book: (window.FL && window.FL.tr) ? window.FL.tr(b.title) : b.title }, status: '' });
         const f = document.querySelector('main form');
         if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } })),
